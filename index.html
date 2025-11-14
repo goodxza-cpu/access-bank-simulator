@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Bank - Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'access-blue': {
+                            'DEFAULT': '#004790', '50': '#E6EAF0', '100': '#B3C2D9', '200': '#8099C2', '300': '#4D71AB', '400': '#1A4994', '500': '#004790', '600': '#004082', '700': '#003368', '800': '#00264E', '900': '#001A34'
+                        },
+                        'access-orange': {
+                            'DEFAULT': '#FF9D00', '50': '#FFF8E6', '100': '#FFEDB3', '200': '#FFE080', '300': '#FFD44D', '400': '#FFC71A', '500': '#FF9D00', '600': '#E68E00', '700': '#B36E00', '800': '#804F00', '900': '#4D2F00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .nav-item.active { color: #004790; /* access-blue */ }
+        
+        #modal-pin { display: none; position: fixed; z-index: 50; inset: 0; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
+        #modal-pin-content { transform: translateY(100%); animation: slide-up 0.3s forwards ease-out; }
+        @keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-200">
+
+    <div class="w-full max-w-md mx-auto bg-gray-50 min-h-screen shadow-xl">
+
+        <!-- 
+          PAGE: HOME / DASHBOARD (ID: page-home)
+        -->
+        <main id="page-home" class="page active p-5 pb-24">
+            <!-- Header -->
+            <header class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-access-blue-100 rounded-full flex items-center justify-center"><span class="text-xl font-semibold text-access-blue">SA</span></div>
+                    <div><span class="text-sm text-gray-500">Welcome back,</span><h1 class="text-lg font-bold text-gray-900">Samuel</h1></div>
+                </div>
+                <div class="relative"><button class="p-2 text-gray-500 hover:text-access-blue"><i data-lucide="bell" class="w-6 h-6"></i></button><span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span></div>
+            </header>
+            <!-- Balance Card -->
+            <section class="bg-access-blue text-white p-6 rounded-2xl shadow-lg mb-6 relative overflow-hidden">
+                <div class="absolute -top-4 -right-4 w-20 h-20 bg-white opacity-5 rounded-full"></div><div class="absolute -bottom-8 -left-2 w-24 h-24 border-4 border-white opacity-10 rounded-xl rotate-45"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <div><span class="text-sm font-light opacity-80">Total Balance</span>
+                        <h2 id="balance-display" class="text-3xl font-bold tracking-tight">N 1,204,500.20</h2>
+                    </div>
+                    <button class="p-2 opacity-80"><i data-lucide="eye" class="w-5 h-5"></i></button>
+                </div>
+                <span class="text-sm font-medium opacity-90">Savings Account</span><p class="text-sm opacity-80">0012345678</p>
+                <a href="#" class="inline-block mt-4 text-sm font-semibold text-access-orange-400 hover:text-access-orange-300">View history &rarr;</a>
+            </section>
+            <!-- Quick Actions -->
+            <section class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                <div class="grid grid-cols-4 gap-4">
+                    <button onclick="showPage('page-send-money')" class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 flex items-center justify-center bg-access-blue-50 rounded-full mb-2"><i data-lucide="send" class="text-access-blue"></i></div><span class="text-xs font-medium text-gray-700 text-center">Send Money</span>
+                    </button>
+                    <button onclick="showPage('page-airtime')" class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 flex items-center justify-center bg-access-blue-50 rounded-full mb-2"><i data-lucide="smartphone" class="text-access-blue"></i></div><span class="text-xs font-medium text-gray-700 text-center">Buy Airtime</span>
+                    </button>
+                    <button onclick="showPage('page-bills')" class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 flex items-center justify-center bg-access-blue-50 rounded-full mb-2"><i data-lucide="receipt" class="text-access-blue"></i></div><span class="text-xs font-medium text-gray-700 text-center">Pay Bills</span>
+                    </button>
+                    <a href="#" class="flex flex-col items-center p-3 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 flex items-center justify-center bg-access-blue-50 rounded-full mb-2"><i data-lucide="qr-code" class="text-access-blue"></i></div><span class="text-xs font-medium text-gray-700 text-center">QR Pay</span>
+                    </a>
+                </div>
+            </section>
+            <!-- Other Links -->
+            <section class="flex space-x-4 mb-8">
+                 <a href="#" class="flex-1 flex items-center space-x-3 p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow"><div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-access-orange-50 rounded-full"><i data-lucide="trending-up" class="text-access-orange"></i></div><div><h4 class="font-semibold text-gray-800">Get a Loan</h4><p class="text-xs text-gray-500">Instant funds</p></div></a>
+                <a href="#" class="flex-1 flex items-center space-x-3 p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow"><div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-access-orange-50 rounded-full"><i data-lucide="piggy-bank" class="text-access-orange"></i></div><div><h4 class="font-semibold text-gray-800">Invest</h4><p class="text-xs text-gray-500">Grow your money</p></div></a>
+            </section>
+            <!-- Recent Transactions -->
+            <section>
+                <div class="flex justify-between items-center mb-4"><h3 class="text-lg font-semibold text-gray-800">Recent Transactions</h3><a href="#" class="text-sm font-medium text-access-blue hover:underline">See All</a></div>
+                <div id="transaction-list" class="space-y-4">
+                    <!-- Transactions will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 
+          PAGE: SEND MONEY (ID: page-send-money)
+        -->
+        <div id="page-send-money" class="page p-5 pb-24">
+            <header class="flex items-center mb-6">
+                <button onclick="showPage('page-home')" class="p-2 -ml-2 text-gray-600 hover:text-access-blue"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h1 class="text-xl font-bold text-gray-900 ml-2">Send Money</h1>
+            </header>
+            <form class="space-y-6" onsubmit="return false;">
+                <div>
+                    <label for="send-bank" class="block text-sm font-medium text-gray-700">Select Bank</label>
+                    <select id="send-bank" class="mt-1 block w-full px-4 py-3 border border-gray-300 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                        <option>Access Bank</option>
+                        <option>GTBank</option>
+                        <option>UBA</option>
+                        <option>First Bank</option>
+                        <option>Zenith Bank</option>
+                        <option>Opay</option> <!-- *** NEW: Added Opay *** -->
+                    </select>
+                </div>
+                <div>
+                    <label for="send-account" class="block text-sm font-medium text-gray-700">Account Number</label>
+                    <input type="tel" id="send-account" placeholder="0123456789" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                </div>
+                <div>
+                    <label for="send-amount" class="block text-sm font-medium text-gray-700">Amount (N)</label>
+                    <input type="number" id="send-amount" placeholder="0.00" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                </div>
+                <div>
+                    <label for="send-narration" class="block text-sm font-medium text-gray-700">Narration (Optional)</label>
+                    <input type="text" id="send-narration" placeholder="e.g., For food" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                </div>
+                <button type="button" onclick="showSendConfirmation()" class="w-full bg-access-blue hover:bg-access-blue-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg transition duration-150">
+                    Continue
+                </button>
+            </form>
+        </div>
+        
+        <!-- 
+          PAGE: SEND MONEY CONFIRMATION (ID: page-send-confirm)
+        -->
+        <div id="page-send-confirm" class="page p-5 pb-24">
+            <header class="flex items-center mb-6">
+                <button onclick="showPage('page-send-money')" class="p-2 -ml-2 text-gray-600 hover:text-access-blue"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h1 class="text-xl font-bold text-gray-900 ml-2">Confirm Transaction</h1>
+            </header>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p class="text-sm text-gray-500 mb-2">You are about to send</p>
+                <p id="confirm-send-amount-display" class="text-4xl font-bold text-gray-900 mb-6">N 0.00</p>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between"><span class="text-gray-500">To</span><span class="font-medium text-gray-800" id="confirm-send-name-display">JOHN DOE (Mock)</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Account</span><span class="font-medium text-gray-800" id="confirm-send-account-display">0123456789</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Bank</span><span class="font-medium text-gray-800" id="confirm-send-bank-display">Access Bank</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Fee</span><span class="font-medium text-green-600">N 0.00</span></div>
+                </div>
+
+                <button type="button" onclick="showPinModal('send')" class="w-full mt-8 bg-access-blue hover:bg-access-blue-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg transition duration-150">
+                    Confirm & Pay
+                </button>
+            </div>
+        </div>
+
+        <!-- 
+          PAGE: BUY AIRTIME (ID: page-airtime)
+        -->
+        <div id="page-airtime" class="page p-5 pb-24">
+            <header class="flex items-center mb-6">
+                <button onclick="showPage('page-home')" class="p-2 -ml-2 text-gray-600 hover:text-access-blue"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h1 class="text-xl font-bold text-gray-900 ml-2">Buy Airtime</h1>
+            </header>
+            <form class="space-y-6" onsubmit="return false;">
+                <div>
+                    <label for="airtime-network" class="block text-sm font-medium text-gray-700">Network</label>
+                    <select id="airtime-network" class="mt-1 block w-full px-4 py-3 border border-gray-300 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                        <option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="airtime-phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                    <input type="tel" id="airtime-phone" placeholder="08012345678" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                </div>
+                <div>
+                    <label for="airtime-amount" class="block text-sm font-medium text-gray-700">Amount (N)</label>
+                    <input type="number" id="airtime-amount" placeholder="100.00" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-access-blue">
+                </div>
+                <button type="button" onclick="showAirtimeConfirmation()" class="w-full bg-access-blue hover:bg-access-blue-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg transition duration-150">
+                    Buy
+                </button>
+            </form>
+        </div>
+
+        <!-- 
+          PAGE: AIRTIME CONFIRMATION (ID: page-airtime-confirm)
+        -->
+        <div id="page-airtime-confirm" class="page p-5 pb-24">
+            <header class="flex items-center mb-6">
+                <button onclick="showPage('page-airtime')" class="p-2 -ml-2 text-gray-600 hover:text-access-blue"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h1 class="text-xl font-bold text-gray-900 ml-2">Confirm Airtime</h1>
+            </header>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p class="text-sm text-gray-500 mb-2">You are about to buy</p>
+                <p class="text-4xl font-bold text-gray-900 mb-6" id="confirm-airtime-amount-display">N 0.00</p>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between"><span class="text-gray-500">For</span><span class="font-medium text-gray-800" id="confirm-airtime-phone-display">08012345678</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Network</span><span class="font-medium text-gray-800" id="confirm-airtime-network-display">MTN</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Fee</span><span class="font-medium text-green-600">N 0.00</span></div>
+                </div>
+
+                <button type="button" onclick="showPinModal('airtime')" class="w-full mt-8 bg-access-blue hover:bg-access-blue-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg transition duration-150">
+                    Confirm & Pay
+                </button>
+            </div>
+        </div>
+
+        <!-- 
+          PAGE: PAY BILLS (ID: page-bills)
+        -->
+        <div id="page-bills" class="page p-5 pb-24">
+            <header class="flex items-center mb-6"><button onclick="showPage('page-home')" class="p-2 -ml-2 text-gray-600 hover:text-access-blue"><i data-lucide="arrow-left" class="w-6 h-6"></i></button><h1 class="text-xl font-bold text-gray-900 ml-2">Pay Bills</h1></header>
+            <div class="space-y-4">
+                <a href="#" class="flex items-center space-x-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md"><div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-access-blue-50 rounded-full"><i data-lucide="lightbulb" class="text-access-blue"></i></div><div class="flex-1"><h5 class="font-medium text-gray-800">Electricity</h5><p class="text-sm text-gray-500">Pay for IKEDC, EEDC, etc.</p></div><i data-lucide="chevron-right" class="text-gray-400"></i></a>
+                <a href="#" class="flex items-center space-x-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md"><div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-access-blue-50 rounded-full"><i data-lucide="tv" class="text-access-blue"></i></div><div class="flex-1"><h5 class="font-medium text-gray-800">Cable TV</h5><p class="text-sm text-gray-500">Pay for DSTV, GOtv, etc.</p></div><i data-lucide="chevron-right" class="text-gray-400"></i></a>
+                <a href="#" class="flex items-center space-x-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md"><div class="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-access-blue-50 rounded-full"><i data-lucide="wifi" class="text-access-blue"></i></div><div class="flex-1"><h5 class="font-medium text-gray-800">Internet</h5><p class="text-sm text-gray-500">Pay for Spectranet, Smile, etc.</p></div><i data-lucide="chevron-right" class="text-gray-400"></i></a>
+            </div>
+        </div>
+
+        <!-- 
+          PAGE: PAYMENTS (ID: page-payments)
+        -->
+        <div id="page-payments" class="page p-5 pb-24">
+            <header class="flex items-center mb-6"><h1 class="text-xl font-bold text-gray-900">Payments</h1></header>
+            <p class="text-gray-600">This is the main payments page. You could put options for transfers, bills, and airtime all in one place here.</p>
+        </div>
+
+        <!-- 
+          PAGE: SUCCESS (ID: page-success)
+        -->
+        <div id="page-success" class="page p-5 pb-24 flex flex-col items-center justify-center min-h-[80vh]">
+            <div class="text-center">
+                <i data-lucide="check-circle" class="w-24 h-24 text-green-500 mx-auto"></i>
+                <h1 class="text-2xl font-bold text-gray-900 mt-6">Transaction Successful</h1>
+                <p class="text-gray-600 mt-2" id="success-message">Your payment has been completed.</p>
+                <button type="button" onclick="returnToHome()" class="w-full mt-12 bg-access-blue hover:bg-access-blue-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg transition duration-150">
+                    Done
+                </button>
+            </div>
+        </div>
+
+        <!-- 
+          Bottom Navigation Bar
+        -->
+        <nav class="fixed bottom-0 left-0 right-0 w-full max-w-md mx-auto bg-white border-t border-gray-200 shadow-[0_-2px_5px_rgba(0,0,0,0.05)]">
+            <div class="flex justify-around py-3">
+                <button onclick="showPage('page-home')" id="nav-home" class="nav-item flex flex-col items-center w-1/4 text-access-blue"><i data-lucide="home" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Home</span></button>
+                <button onclick="showPage('page-payments')" id="nav-payments" class="nav-item flex flex-col items-center w-1/4 text-gray-400 hover:text-access-blue"><i data-lucide="arrow-right-left" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Payments</span></button>
+                <a href="#" class="nav-item flex flex-col items-center w-1/4 text-gray-400 hover:text-access-blue"><i data-lucide="layout-grid" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Lifestyle</span></a>
+                <a href="#" class="nav-item flex flex-col items-center w-1/4 text-gray-400 hover:text-access-blue"><i data-lucide="menu" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">More</span></a>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- 
+      MODAL: ENTER PIN
+    -->
+    <div id="modal-pin" class="flex">
+        <div id="modal-pin-content" class="bg-white w-full max-w-md rounded-t-2xl p-6">
+            <h2 class="text-xl font-bold text-center text-gray-900 mb-4">Enter your PIN</h2>
+            <p class="text-center text-gray-500 mb-6">Enter your 4-digit transaction PIN to confirm.</p>
+            <div class="flex justify-center space-x-4 mb-8">
+                <input type="password" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border-2 border-gray-300 rounded-lg focus:border-access-blue focus:ring-0">
+                <input type="password" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border-2 border-gray-300 rounded-lg focus:border-access-blue focus:ring-0">
+                <input type="password" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border-2 border-gray-300 rounded-lg focus:border-access-blue focus:ring-0">
+                <input type="password" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border-2 border-gray-300 rounded-lg focus:border-access-blue focus:ring-0">
+            </div>
+            <div class="flex space-x-4">
+                <button type="button" onclick="hidePinModal()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-4 px-4 rounded-lg transition duration-150">Cancel</button>
+                <button type="button" onclick="submitPin()" class="w-full bg-access-blue hover:bg-access-blue-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg transition duration-150">Pay</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- App's "Database" ---
+        
+        let currentBalance = 1204500.20;
+        
+        let transactions = [
+            { id: 3, isCredit: false, icon: 'smartphone', title: 'MTN Airtime', description: '13 Nov 2025, 08:15 PM', amount: 5000.00 },
+            { id: 2, isCredit: true, icon: 'arrow-down-left', title: 'Online Transfer', description: 'From Jane Doe', amount: 150000.00 },
+            { id: 1, isCredit: false, icon: 'arrow-up-right', title: 'KFC - Ikeja City Mall', description: '14 Nov 2025, 10:30 AM', amount: 8500.00 }
+        ];
+        
+        // *** NEW: Fake Account Lookup Database ***
+        const fakeAccountLookup = {
+            '8168831085': 'David Chukwunweokwu',
+            '0123456789': 'Bayo Adekunle',
+            '9876543210': 'Chioma Okeke',
+            '1122334455': 'Amina Garba'
+        };
+
+        // --- Core App Logic ---
+
+        const pages = document.querySelectorAll('.page');
+        const navItems = document.querySelectorAll('.nav-item');
+        const pinModal = document.getElementById('modal-pin');
+        let currentTransactionType = null; 
+        let currentTransactionDetails = {}; 
+
+        function showPage(pageId) {
+            pages.forEach(page => page.classList.remove('active'));
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                item.classList.add('text-gray-400');
+            });
+
+            const activePage = document.getElementById(pageId);
+            if (activePage) activePage.classList.add('active');
+
+            let activeNavItemId = 'nav-home'; 
+            if (pageId.startsWith('page-payments')) activeNavItemId = 'nav-payments';
+            
+            const activeNavItem = document.getElementById(activeNavItemId);
+            if (activeNavItem) {
+                activeNavItem.classList.add('active');
+                activeNavItem.classList.remove('text-gray-400');
+            }
+        }
+        
+        // --- Render Functions ---
+        
+        function formatAmount(amount, isCredit = false) {
+            const amountStr = `N ${parseFloat(amount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            if (isCredit) {
+                return `<span class="font-semibold text-green-600">+ ${amountStr}</span>`;
+            } else {
+                return `<span class="font-semibold text-red-600">- ${amountStr}</span>`;
+            }
+        }
+
+        function renderTransactions() {
+            const listElement = document.getElementById('transaction-list');
+            listElement.innerHTML = ''; 
+
+            transactions.forEach(tx => {
+                const iconColor = tx.isCredit ? 'text-green-600' : 'text-red-500';
+                const bgColor = tx.isCredit ? 'bg-green-50' : 'bg-red-50';
+                
+                const itemHTML = `
+                    <div class="flex items-center space-x-4 p-4 bg-white rounded-xl shadow-sm">
+                        <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center ${bgColor} rounded-full">
+                            <i data-lucide="${tx.icon}" class="${iconColor}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="font-medium text-gray-800">${tx.title}</h5>
+                            <p class="text-sm text-gray-500">${tx.description}</p>
+                        </div>
+                        ${formatAmount(tx.amount, tx.isCredit)}
+                    </div>
+                `;
+                listElement.innerHTML += itemHTML; 
+            });
+            
+            lucide.createIcons(); 
+        }
+        
+        function updateBalance() {
+             document.getElementById('balance-display').textContent = `N ${currentBalance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        }
+
+        // --- Send Money Flow ---
+        function showSendConfirmation() {
+            const amount = parseFloat(document.getElementById('send-amount').value) || 0;
+            const account = document.getElementById('send-account').value;
+            const bank = document.getElementById('send-bank').value;
+            
+            // *** NEW: Perform the fake lookup ***
+            let name = fakeAccountLookup[account] || 'JOHN DOE (Mock)';
+
+            currentTransactionDetails = { amount, account, bank, name }; 
+
+            document.getElementById('confirm-send-amount-display').textContent = `N ${amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('confirm-send-account-display').textContent = account;
+            document.getElementById('confirm-send-bank-display').textContent = bank;
+            document.getElementById('confirm-send-name-display').textContent = name; // Set the looked-up name
+
+            showPage('page-send-confirm');
+        }
+
+        // --- Airtime Flow ---
+        function showAirtimeConfirmation() {
+            const amount = parseFloat(document.getElementById('airtime-amount').value) || 0;
+            const phone = document.getElementById('airtime-phone').value || '08012345678';
+            const network = document.getElementById('airtime-network').value;
+            
+            currentTransactionDetails = { amount, phone, network }; 
+
+            document.getElementById('confirm-airtime-amount-display').textContent = `N ${amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('confirm-airtime-phone-display').textContent = phone;
+            document.getElementById('confirm-airtime-network-display').textContent = network;
+            
+            showPage('page-airtime-confirm');
+        }
+
+        // --- PIN Modal Flow ---
+        function showPinModal(type) {
+            currentTransactionType = type; 
+            pinModal.style.display = 'flex';
+        }
+
+        function hidePinModal() {
+            pinModal.style.display = 'none';
+        }
+
+        function submitPin() {
+            hidePinModal();
+            
+            const now = new Date();
+            const dateString = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const formattedDate = `${dateString}, ${timeString}`;
+            
+            let newTransaction = {};
+            
+            if (currentTransactionType === 'send') {
+                const { amount, name } = currentTransactionDetails; // Name is already looked up
+                newTransaction = {
+                    id: Date.now(),
+                    isCredit: false,
+                    icon: 'arrow-up-right',
+                    title: 'Online Transfer',
+                    description: `To ${name}`, // Use the correct name
+                    amount: amount
+                };
+                currentBalance -= amount; 
+                document.getElementById('success-message').textContent = 'Your money has been sent successfully.';
+
+            } else if (currentTransactionType === 'airtime') {
+                const { amount, network, phone } = currentTransactionDetails;
+                newTransaction = {
+                    id: Date.now(),
+                    isCredit: false,
+                    icon: 'smartphone',
+                    title: `${network} Airtime`,
+                    description: `For ${phone}`,
+                    amount: amount
+                };
+                currentBalance -= amount; 
+                document.getElementById('success-message').textContent = 'Airtime purchase was successful.';
+            }
+            
+            transactions.unshift(newTransaction);
+            updateBalance();
+            showPage('page-success');
+        }
+
+        // --- Success Page Flow ---
+        function returnToHome() {
+            document.getElementById('send-amount').value = '';
+            document.getElementById('send-account').value = '';
+            document.getElementById('airtime-amount').value = '';
+            document.getElementById('airtime-phone').value = '';
+            
+            renderTransactions();
+            showPage('page-home');
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTransactions();
+            updateBalance();
+            lucide.createIcons();
+            showPage('page-home');
+        });
+    </script>
+</body>
+</html>
+
+
